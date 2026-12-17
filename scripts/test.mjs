@@ -7,7 +7,7 @@ new vm.Script(html.match(/<script>([\s\S]*?)<\/script>/)[1]);
 for(const id of ['giftOverlay','openGift','tree','portrait','recipientName','recipientWish']) assert(html.includes('id="'+id+'"'));
 assert(html.includes("classList.add('gift-revealed')"));
 const data=new Map();
-const env={CARDS:{put:async (k,v)=>data.set(k,v),get:async k=>data.has(k)?{body:data.get(k)}:null}};
+const env={DB:{prepare(sql){return {bind(...args){return {run:async()=>{assert(sql.startsWith('INSERT'));const [id,name,wish,photo]=args;data.set(id,{name,wish,photo});return {success:true}},first:async()=>{assert(sql.startsWith('SELECT'));return data.get(args[0])||null}}}}}}};
 const base='https://test.invalid';
 const request=(path,options)=>worker.fetch(new Request(base+path,options),env);
 assert.equal((await request('/')).status,200);

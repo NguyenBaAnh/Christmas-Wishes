@@ -1,0 +1,7 @@
+CREATE TABLE IF NOT EXISTS cards (
+  id TEXT PRIMARY KEY NOT NULL,
+  name TEXT NOT NULL CHECK(length(name) BETWEEN 1 AND 80),
+  wish TEXT NOT NULL CHECK(length(wish) <= 600),
+  photo TEXT NOT NULL CHECK(length(photo) <= 350000),
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);

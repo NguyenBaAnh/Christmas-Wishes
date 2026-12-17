@@ -4,10 +4,10 @@ import {join} from 'node:path';
 import worker from '../worker/index.js';
 const storage=join(process.cwd(),'.local-data');
 await mkdir(storage,{recursive:true});
-const env={CARDS:{
- async put(key,data){const f=join(storage,key);await mkdir(join(f,'..'),{recursive:true});await writeFile(f,data)},
- async get(key){try{return {body:await readFile(join(storage,key))}}catch(e){if(e.code==='ENOENT')return null;throw e}}
-}};
+const env={DB:{prepare(sql){return {bind(...args){return {
+ async run(){if(!sql.startsWith('INSERT'))throw Error('Unsupported SQL');const [id,name,wish,photo]=args;await writeFile(join(storage,id+'.json'),JSON.stringify({name,wish,photo}));return {success:true}},
+ async first(){if(!sql.startsWith('SELECT'))throw Error('Unsupported SQL');try{return JSON.parse(await readFile(join(storage,args[0]+'.json'),'utf8'))}catch(e){if(e.code==='ENOENT')return null;throw e}}
+}}}}}};
 const port=Number(process.env.PORT||8787);
 const server=createServer(async(req,res)=>{
  try{
