@@ -6,5 +6,5 @@ workers_dev = true
 [[d1_databases]]
 binding = "DB"
 database_name = "christmas-wishes-db"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = " f7577ad5-7053-478d-9e3a-dc428e7046cf"
 migrations_dir = "migrations"
