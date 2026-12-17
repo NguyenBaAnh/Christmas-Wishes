@@ -1,0 +1,8 @@
+name = "christmas-wishes"
+main = "worker/index.js"
+compatibility_date = "2025-01-01"
+workers_dev = true
+
+[[r2_buckets]]
+binding = "CARDS"
+bucket_name = "christmas-wishes-cards"

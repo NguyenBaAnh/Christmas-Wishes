@@ -1,0 +1,15 @@
+{
+  "name": "christmas-wishes",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=20"},
+  "scripts": {
+    "build": "node scripts/embed.mjs",
+    "predev": "npm run build",
+    "dev": "node scripts/dev.mjs",
+    "pretest": "npm run build",
+    "test": "node scripts/test.mjs",
+    "validate": "node scripts/validate-artifact.mjs"
+  }
+}
